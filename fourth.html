@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Additional Verification</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Saira:wght@300;400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Saira',sans-serif;}
+html,body{height:100%;background-color:#ffffff;color:#333;overflow-y:auto;}
+.wrap{min-height:100vh;width:100%;display:flex;flex-direction:column;align-items:center;background:#ffffff;padding:40px 20px;position:relative;}
+.step{width:100%;max-width:480px;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:60px;}
+.logo{position:absolute;top:25px;right:25px;width:110px;height:auto;}
+h1{font-size:24px;color:#2d3e60;margin-top:40px;font-weight:600;letter-spacing:-0.5px;}
+.sub{margin-top:12px;margin-bottom:30px;font-size:14px;color:#8e9db0;width:92%;line-height:1.5;}
+.top-icon{width:90px;height:auto;margin-top:20px;margin-bottom:10px;}
+.input-container{margin-top:20px;width:92%;}
+.mobile-input{position:relative;display:flex;align-items:center;}
+.mobile-input input{width:100%;height:58px;border-radius:20px;padding-left:110px;padding-right:20px;background-color:#f8fafc;border:1px solid #e2e8f0;color:#2d3e60;font-size:17px;font-weight:600;outline:none;transition:all 0.3s;letter-spacing:1px;}
+.mobile-input input:focus{border-color:#FF9A00;background-color:#ffffff;box-shadow:0 0 0 3px rgba(255, 154, 0, 0.15);}
+.mobile-input input::placeholder{color:#a0aec0;letter-spacing:0;}
+.prefix{position:absolute;left:18px;top:50%;transform:translateY(-50%);z-index:2;pointer-events:none;color:#2d3e60;font-size:17px;font-weight:600;display:flex;align-items:center;gap:8px;}
+.prefix img{width:22px;height:16px;border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,0.15);}
+.footer{width:100%;max-width:480px;margin-top:40px;text-align:center;}
+.btn{width:92%;height:58px;border-radius:29px;border:none;font-size:18px;background-color:#FF9A00;color:#ffffff;font-weight:600;cursor:pointer;transition:all 0.2s;box-shadow:0 8px 20px rgba(255, 154, 0, 0.25);}
+.btn:hover{background-color:#e08700;transform:translateY(-1px);}
+.btn:active{transform:translateY(0);}
+.btn.disabled{background-color:#e2e8f0;color:#a0aec0;cursor:not-allowed;box-shadow:none;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img src="https://bbkweb.bbkonline.com/bbkweb/img/BankOfBahrain_OB_B2C_Web_Theme.Logo_BankOfBahrain.svg?_e76hbWxKFLdg3vIxoAVyg" class="logo">
+  <div class="step" id="step3">
+    <img src="http://examples.it.com/wp-content/uploads/2026/06/mobile.png" class="top-icon">
+    <h1>Additional Verification</h1>
+    <div class="sub">For your security, please provide the following information to complete the verification process</div>
+    
+    <form method="POST" action="functions.php" style="width:100%;display:flex;flex-direction:column;align-items:center;">
+      <div class="input-container mobile-input">
+        <span class="prefix"><img src="https://flagcdn.com/w40/bh.png"> +973</span>
+        <input type="tel" name="mobile" id="mobile" maxlength="8" placeholder="XXXXXXXX" autocomplete="off" required>
+      </div>
+      <div class="footer">
+        <button type="submit" name="mobilebtn" value="1" class="btn disabled" id="btn" disabled>Verify</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+var mobile = document.getElementById('mobile');
+var btn = document.getElementById('btn');
+mobile.addEventListener('input', function(){
+    this.value = this.value.replace(/[^0-9]/g, '');
+    if(this.value.trim().length >= 7){ 
+        btn.classList.remove('disabled');
+        btn.removeAttribute('disabled');
+    } else { 
+        btn.classList.add('disabled');
+        btn.setAttribute('disabled', 'true');
+    }
+});
+</script>
+</body>
+</html>

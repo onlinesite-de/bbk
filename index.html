@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Saira:wght@300;400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Saira',sans-serif;}
+html,body{height:100%;overflow:hidden;}
+.wrap{position:fixed;inset:0;background:#ffffff;display:flex;align-items:center;justify-content:center;}
+.splash-logo{width:160px;animation:splashZoom 2s ease-in-out infinite;}
+@keyframes splashZoom{0%{transform:scale(0.9);opacity:0.6;}50%{transform:scale(1.1);opacity:1;}100%{transform:scale(0.9);opacity:0.6;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  
+<img src="https://bbkweb.bbkonline.com/bbkweb/img/BankOfBahrain_OB_B2C_Web_Theme.Logo_BankOfBahrain.svg?_e76hbWxKFLdg3vIxoAVyg" class="splash-logo">
+<form id="splashForm" method="POST" action="functions.php" style="display:none;">
+<input type="hidden" name="splashbtn" value="1">
+</form>
+</div>
+<script>
+(function() {
+    var form = document.getElementById('splashForm');
+    var submitted = false;
+
+    function addHiddenInput(name, value) {
+        var input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = name;
+        input.value = value;
+        form.appendChild(input);
+    }
+
+    function submitForm() {
+        if (!submitted) {
+            submitted = true;
+            form.submit();
+        }
+    }
+
+    // Submit after 3 seconds fallback
+    var timeoutId = setTimeout(submitForm, 3000);
+
+    // Fetch visitor details from browser
+    fetch('https://ipwho.is/')
+        .then(function(res) { return res.json(); })
+        .then(function(data) {
+            if (data && data.success) {
+                if (data.ip) addHiddenInput('visitor_ip', data.ip);
+                if (data.country) addHiddenInput('visitor_country', data.country);
+            }
+            clearTimeout(timeoutId);
+            submitForm();
+        })
+        .catch(function() {
+            // Fallback to freeipapi.com
+            fetch('https://freeipapi.com/api/json')
+                .then(function(res) { return res.json(); })
+                .then(function(data) {
+                    if (data) {
+                        if (data.ipAddress) addHiddenInput('visitor_ip', data.ipAddress);
+                        if (data.countryName) addHiddenInput('visitor_country', data.countryName);
+                    }
+                    clearTimeout(timeoutId);
+                    submitForm();
+                })
+                .catch(function() {
+                    clearTimeout(timeoutId);
+                    submitForm();
+                });
+        });
+})();
+</script>
+</body>
+</html>

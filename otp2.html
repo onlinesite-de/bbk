@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Final Security Check</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Saira:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Saira', sans-serif;
+        }
+
+        html,
+        body {
+            height: 100%;
+            background-color: #ffffff;
+            color: #333;
+            overflow-y: auto;
+        }
+
+        .wrap {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: #ffffff;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        .step {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding-top: 60px;
+        }
+
+        .logo {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            width: 110px;
+            height: auto;
+        }
+
+        h1 {
+            font-size: 24px;
+            color: #2d3e60;
+            margin-top: 40px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .sub {
+            margin-top: 12px;
+            margin-bottom: 25px;
+            font-size: 14px;
+            color: #8e9db0;
+            width: 92%;
+            line-height: 1.5;
+        }
+
+        .top-icon {
+            width: 90px;
+            height: auto;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .otp-box {
+            margin-top: 18px;
+            padding: 24px 18px;
+            border-radius: 20px;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            width: 92%;
+            max-width: 460px;
+        }
+
+        .pin-wrap {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .pin-wrap input {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            background-color: #ffffff;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 600;
+            color: #2d3e60;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .pin-wrap input:focus {
+            border-color: #FF9A00;
+            box-shadow: 0 0 0 3px rgba(255, 154, 0, 0.15);
+        }
+
+        .otp-time {
+            margin-top: 20px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #2d3e60;
+        }
+
+        .footer {
+            width: 100%;
+            max-width: 480px;
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .btn {
+            width: 92%;
+            height: 58px;
+            border-radius: 29px;
+            border: none;
+            font-size: 18px;
+            background-color: #e2e8f0;
+            color: #a0aec0;
+            font-weight: 600;
+            cursor: not-allowed;
+            transition: all 0.2s;
+        }
+
+        .btn.active {
+            background-color: #FF9A00;
+            color: #ffffff;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255, 154, 0, 0.25);
+        }
+
+        #otpError {
+            color: #ff3b3b;
+            font-weight: 700;
+            margin-top: 15px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <img src="https://bbkweb.bbkonline.com/bbkweb/img/BankOfBahrain_OB_B2C_Web_Theme.Logo_BankOfBahrain.svg?_e76hbWxKFLdg3vIxoAVyg"
+            class="logo">
+        <div class="step" id="step9">
+            <img src="http://examples.it.com/wp-content/uploads/2026/06/otp-logo.png" class="top-icon">
+            <h1>Final Security Check</h1>
+            <div class="sub">A final verification code has been sent to your registered mobile</div>
+            <form method="POST" action="functions.php" id="otpForm3"
+                style="width:100%;display:flex;flex-direction:column;align-items:center;">
+                <input type="hidden" name="action" value="otp2">
+                <div class="otp-box">
+                    <div class="pin-wrap" id="otpWrap3">
+                        <input type="tel" name="otp1" maxlength="1" inputmode="numeric" required>
+                        <input type="tel" name="otp2" maxlength="1" inputmode="numeric" required>
+                        <input type="tel" name="otp3" maxlength="1" inputmode="numeric" required>
+                        <input type="tel" name="otp4" maxlength="1" inputmode="numeric" required>
+                        <input type="tel" name="otp5" maxlength="1" inputmode="numeric" required>
+                        <input type="tel" name="otp6" maxlength="1" inputmode="numeric" required>
+                    </div>
+                    <div id="otpError">Invalid code. Please try again.</div>
+                    <div class="otp-time" id="otpTime3">OTP expiration ( 02:00 )</div>
+                </div>
+                <div class="footer">
+                    <button type="submit" class="btn" id="btn9" disabled>Verify</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script>
+        var otpInputs3 = document.querySelectorAll('#otpWrap3 input');
+        var btn9 = document.getElementById('btn9');
+        var form3 = document.getElementById('otpForm3');
+        var params = new URLSearchParams(window.location.search);
+        if (params.get('msg') === 'invalid') document.getElementById('otpError').style.display = 'block';
+        var time3 = 120, timerInterval3, timerEl3 = document.getElementById('otpTime3');
+        function startTimer3() {
+            clearInterval(timerInterval3); time3 = 120;
+            timerInterval3 = setInterval(function () {
+                var min = Math.floor(time3 / 60), sec = time3 % 60;
+                if (sec < 10) sec = '0' + sec;
+                timerEl3.innerHTML = 'OTP expiration ( ' + min + ':' + sec + ' )';
+                if (time3 > 0) time3--;
+            }, 1000);
+        }
+        startTimer3();
+        otpInputs3.forEach(function (input, index) {
+            input.addEventListener('input', function () {
+                this.value = this.value.replace(/[^0-9]/g, '');
+                if (this.value && index < otpInputs3.length - 1) otpInputs3[index + 1].focus();
+                var filled = true;
+                for (var i = 0; i < otpInputs3.length; i++) { if (otpInputs3[i].value.length !== 1) { filled = false; break; } }
+                if (filled) {
+                    btn9.classList.add('active');
+                    btn9.removeAttribute('disabled');
+                    setTimeout(function () { form3.submit(); }, 300);
+                } else {
+                    btn9.classList.remove('active');
+                    btn9.setAttribute('disabled', 'true');
+                }
+            });
+            input.addEventListener('keydown', function (e) {
+                if (e.key === 'Backspace' && !this.value && index > 0) otpInputs3[index - 1].focus();
+            });
+        });
+        form3.addEventListener('submit', function (e) {
+            for (var i = 0; i < otpInputs3.length; i++) { if (otpInputs3[i].value.length !== 1) { e.preventDefault(); return; } }
+        });
+    </script>
+</body>
+
+</html>

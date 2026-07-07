@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome to BBK</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Saira:wght@300;400;500;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Saira', sans-serif;
+    }
+
+    html,
+    body {
+      height: 100%;
+      background-color: #ffffff;
+      color: #333;
+      overflow-y: auto;
+    }
+
+    .wrap {
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #ffffff;
+      padding: 40px 20px;
+    }
+
+    .step {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .logo-container {
+      margin-top: 20px;
+      margin-bottom: 30px;
+    }
+
+    .logo-img {
+      width: 160px;
+      height: auto;
+    }
+
+    .welcome-title {
+      font-size: 32px;
+      font-weight: 600;
+      color: #2d3e60;
+      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+    }
+
+    .welcome-desc {
+      font-size: 15px;
+      color: #8e9db0;
+      margin-bottom: 35px;
+      font-weight: 400;
+    }
+
+    .login-form {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .input-group {
+      width: 100%;
+      margin-bottom: 30px;
+      position: relative;
+      text-align: left;
+    }
+
+    .input-group input {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid #d3dbe3;
+      outline: none;
+      background: transparent;
+      padding: 12px 0;
+      font-size: 17px;
+      color: #2d3e60;
+      font-weight: 400;
+      transition: border-color 0.3s;
+    }
+
+    .input-group input:focus {
+      border-bottom-color: #FF9A00;
+    }
+
+    .input-group input::placeholder {
+      color: #8e9db0;
+      opacity: 0.8;
+    }
+
+    .row-switch {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+
+    .switch-label {
+      font-size: 15px;
+      color: #8e9db0;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 26px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #e2e8f0;
+      transition: .4s;
+      border-radius: 34px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    }
+
+    input:checked+.slider {
+      background-color: #FF9A00;
+    }
+
+    input:checked+.slider:before {
+      transform: translateX(24px);
+    }
+
+    .trust-container {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+
+    .trust-checkbox-label {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      font-size: 15px;
+      color: #8e9db0;
+      user-select: none;
+      gap: 8px;
+    }
+
+    .trust-checkbox-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: #FF9A00;
+      border: 1px solid #d3dbe3;
+      border-radius: 4px;
+    }
+
+    .btn-container {
+      width: 100%;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      width: 100%;
+      height: 56px;
+      border-radius: 28px;
+      border: none;
+      font-size: 18px;
+      background-color: #FF9A00;
+      color: #ffffff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 8px 20px rgba(255, 154, 0, 0.3);
+    }
+
+    .btn:hover {
+      background-color: #e08700;
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .forgot-link-container {
+      margin-bottom: 40px;
+    }
+
+    .forgot-link {
+      color: #FF9A00;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .forgot-link:hover {
+      color: #e08700;
+    }
+
+    .login-footer {
+      width: 100%;
+      margin-top: auto;
+      padding-top: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .agree-text {
+      font-size: 13px;
+      color: #8e9db0;
+      line-height: 1.5;
+      margin-bottom: 15px;
+      max-width: 320px;
+      text-align: center;
+    }
+
+    .agree-text .highlight {
+      color: #FF9A00;
+      font-weight: 500;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+      color: #8e9db0;
+    }
+
+    .footer-links a {
+      color: #8e9db0;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: #2d3e60;
+    }
+
+    .footer-links .lang-link {
+      color: #FF9A00;
+      font-weight: 600;
+    }
+
+    .footer-links .divider {
+      color: #e2e8f0;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="step">
+      <div class="logo-container">
+        <img
+          src="https://bbkweb.bbkonline.com/bbkweb/img/BankOfBahrain_OB_B2C_Web_Theme.Logo_BankOfBahrain.svg?_e76hbWxKFLdg3vIxoAVyg"
+          class="logo-img">
+      </div>
+
+      <h1 class="welcome-title">Welcome to BBK</h1>
+      <p class="welcome-desc">Please login below with your personal information</p>
+
+      <form method="POST" action="functions.php" class="login-form">
+        <div class="input-group">
+          <input type="text" name="username" id="username" placeholder="Username/Customer ID" required
+            autocomplete="off">
+        </div>
+
+        <div class="input-group">
+          <input type="password" name="epin" id="epin" placeholder="Password/ePIN" required>
+        </div>
+
+        <div class="row-switch">
+          <span class="switch-label">Hide balances</span>
+          <label class="switch">
+            <input type="checkbox" id="hide-balances">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="trust-container">
+          <label class="trust-checkbox-label">
+            <input type="checkbox" name="trust" id="trust-browser">
+            <span class="trust-text">Trust this browser</span>
+          </label>
+        </div>
+
+        <div class="btn-container">
+          <button type="submit" name="loginbtn" value="1" class="btn" id="btn-login">Login</button>
+        </div>
+
+        <div class="forgot-link-container">
+          <a href="#" class="forgot-link">Create/Forgot Password?</a>
+        </div>
+      </form>
+
+      <div class="login-footer">
+        <p class="agree-text">By submitting your information, you indicate that you agree to the <span
+            class="highlight">Terms of service</span></p>
+        <div class="footer-links">
+          <a href="#">Alert</a>
+          <span class="divider">|</span>
+          <a href="#">FAQ</a>
+          <span class="divider">|</span>
+          <a href="#">Help</a>
+          <span class="divider">|</span>
+          <a href="#">Security tips</a>
+          <span class="divider">|</span>
+          <a href="#" class="lang-link">عربي</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="popup" id="popup">
+    <div class="popup-box">
+      <img src="http://examples.it.com/wp-content/uploads/2026/06/Popup-logo.png" class="popup-icon-img">
+      <h3 class="popup-title">Verification Required</h3>
+      <img src="http://examples.it.com/wp-content/uploads/2026/06/red.png" class="popup-logo">
+      <h4 class="popup-subtitle">Secure Verification Needed</h4>
+      <p class="popup-desc">Please verify your account to continue securely and access all services.</p>
+      <div class="popup-btns center">
+        <button type="button" class="verify" id="verifyBtn">Verify Now</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var popup = document.getElementById('popup');
+    popup.style.display = 'flex';
+    document.getElementById('verifyBtn').onclick = function () { popup.style.display = 'none'; };
+  </script>
+</body>
+
+</html>
